@@ -18,9 +18,12 @@ A static recompilation of [**Bodycount**](https://en.wikipedia.org/wiki/Bodycoun
 - **Draw distance**: draws objects and their detailed models up to 8 times further away.
 - **Ultrawide**: sides on 21:9 and 32:9 screens;
 - **Field of view slider**: press **F6** in game. Use Save to config in the F4 Settings overlay to keep the value.
+- **Centered crosshair**: the crosshair, shots and gun sights are in the middle of the screen, not below it.
+- **Hide pickup icons** (off by default): no icons of ammo and weapon caches in the world.
 - **Mouse look**: the mouse turns the view directly, with adjustable sensitivity and inversion.
 - **Mouse in menus**: in the main and pause menus, left-click selects, right-click goes back and the wheel moves the selection.
-- **PC Settings**: **Options > PC Settings** in the main and pause menus edits display, graphics, controls, key bindings and game settings. **Apply** saves them to the files the launcher uses; `*` marks settings that need a restart.
+- **PC Settings**: **Options > PC Settings** in the main and pause menus edits display, graphics, controls, key bindings and game settings. **Apply** saves them to the files the launcher uses; `*` marks settings that need a restart; key bindings change at once.
+- **Compare graphics**: **PC Settings > Graphics > Compare graphics** in the pause menu shows the game with two values of a setting on the two sides of a divider.
 - **Exit Game**: an entry in the main menu that closes the game.
 
 ## Project completion
@@ -67,6 +70,20 @@ Logs go to `out/build/<preset>/logs/`.
 `settings/hardware.toml` (rendering, performance, frame rate, field of view, language, split-screen players) and `settings/mapping.toml` (input) load automatically; CLI flags and `REX_*` environment variables override them. See [`settings/README.md`](settings/README.md); every SDK graphics option is described in [`settings/faq.md`](settings/faq.md).
 
 Renderers (`gpu_plugin`): **native** (`rexgpu-native`, checked-in default) draws the game's commands directly with Vulkan, without emulating the EDRAM: faster on the GPU, early (fractional scales with `native_resolution_scale`). **xenos** (`rexgpu-xenos`) is the Xbox 360 GPU emulation, the most compatible path, with the backends Direct3D 12 (Windows default), Vulkan (Windows, Linux) and an experimental Direct3D 11 (Windows, `graphics_backend = "d3d11"` only). Both plugins are staged next to the exe.
+
+### Compare graphics
+
+Pause a mission and open **Options > PC Settings > Graphics > Compare graphics**. Texture filtering and draw distance can be compared; a value changed in the menu just before is the one shown against the current value. The two pictures are taken a few frames apart, without the HUD and the menu.
+
+| | Keyboard and mouse | Gamepad |
+|---|---|---|
+| Move the divider | Drag, Left / Right | D-pad left / right |
+| Another setting | Up / Down | D-pad up / down |
+| Another value | Q / E | LB / RB |
+| Take the value before / after | R / Enter | X / A |
+| Leave without a change | Esc, right-click | B |
+
+**Apply** in PC Settings saves the value taken.
 
 ## Credits
 

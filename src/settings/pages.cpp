@@ -1,12 +1,15 @@
 #include "pages.h"
 
+#include "compare/compare.h"
 #include "input/capture.h"
 
 namespace bodycount::settings
 {
-  void Pages::Open()
+  void Pages::Open(bool paused)
   {
     session_.Open();
+    paused_ = paused;
+    last_changed_.reset();
     page_ = Page::kSections;
   }
 
@@ -50,7 +53,10 @@ namespace bodycount::settings
       page_ = row.target;
       break;
     case Command::kChange:
-      session_.Move(row.entry, 1);
+      Change(row, 1);
+      break;
+    case Command::kCompare:
+      compare::Open(session_, last_changed_);
       break;
     case Command::kEditBinding:
       binding_ = row.entry;
@@ -71,14 +77,17 @@ namespace bodycount::settings
       page_ = Page::kSections;
       break;
     case Command::kDiscard:
-      Open();
+      Open(paused_);
       break;
     }
   }
 
   bool Pages::Change(const MenuRow &row, int direction)
   {
-    return row.command == Command::kChange && session_.Move(row.entry, direction);
+    if (row.command != Command::kChange)
+      return false;
+    last_changed_ = row.entry;
+    return session_.Move(row.entry, direction);
   }
 
   void Pages::StartCapture(bool append)
@@ -88,7 +97,9 @@ namespace bodycount::settings
       page_ = Page::kCapture;
   }
 
-  bool Pages::Update()
+  bool Pages::Update() { return TakeKey() || TakeComparison(); }
+
+  bool Pages::TakeKey()
   {
     if (page_ != Page::kCapture)
       return false;
@@ -99,5 +110,13 @@ namespace bodycount::settings
       session_.SetBinding(binding_, *result->key, append_key_);
     page_ = Page::kBindings;
     return true;
+  }
+
+  bool Pages::TakeComparison()
+  {
+    const auto result = compare::Take();
+    if (result)
+      session_.Select(result->entry, result->choice);
+    return result.has_value();
   }
 } // namespace bodycount::settings

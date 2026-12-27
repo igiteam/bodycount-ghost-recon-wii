@@ -24,6 +24,7 @@ namespace bodycount::settings
     std::string Help(const Entry &entry) const;
 
     bool Move(size_t index, int direction);
+    void Select(size_t index, size_t choice);
     // key empty: clear.
     void SetBinding(size_t index, std::string_view key, bool append);
 

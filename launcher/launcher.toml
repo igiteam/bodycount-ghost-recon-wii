@@ -95,6 +95,22 @@ help = "Camera view size times this; 1 is the original. Aiming keeps its zoom. F
 
 [[row]]
 page = "Game"
+key = "bodycount_center_crosshair"
+kind = "toggle"
+label = "Centered crosshair"
+default = true
+help = "Crosshair, shots and gun sights in the middle of the screen. Off: below it, as in the original."
+
+[[row]]
+page = "Game"
+key = "bodycount_hide_pickup_icons"
+kind = "toggle"
+label = "Hide pickup icons"
+default = false
+help = "Hides the icons of ammo and weapon caches in the world. Picking up works as before."
+
+[[row]]
+page = "Game"
 key = "bodycount_skip_intro"
 kind = "toggle"
 label = "Skip intro"

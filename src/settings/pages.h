@@ -1,5 +1,6 @@
 #pragma once
 
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -27,6 +28,7 @@ namespace bodycount::settings
     kNone,
     kOpen,
     kChange,
+    kCompare,
     kEditBinding,
     kReplaceKey,
     kAddKey,
@@ -48,13 +50,14 @@ namespace bodycount::settings
   class Pages
   {
   public:
-    void Open();
+    // `paused`: over a mission, which the comparison needs.
+    void Open(bool paused);
     // A step back; false when the menu itself is to be left.
     bool Back();
     void Select(const MenuRow &row);
     // False when nothing changed.
     bool Change(const MenuRow &row, int direction);
-    // Takes a captured key; true when the page changed.
+    // Takes a captured key or the comparison's choice; true when the page changed.
     bool Update();
 
     Page Current() const { return page_; }
@@ -65,9 +68,13 @@ namespace bodycount::settings
     std::vector<MenuRow> SectionRows() const;
     std::vector<MenuRow> SettingRows() const;
     void StartCapture(bool append);
+    bool TakeKey();
+    bool TakeComparison();
 
     Session session_;
     Page page_ = Page::kClosed;
+    bool paused_ = false;
+    std::optional<size_t> last_changed_; // the entry
     size_t binding_ = 0;
     bool append_key_ = false;
   };

@@ -34,3 +34,18 @@ registers = ["f0"]
 address = 0x82CB1350
 name = "BodycountShortestTurn"
 registers = ["f12"]
+
+[[midasm_hook]]
+address = 0x82B31658
+name = "BodycountShotPitch"
+registers = ["f29", "f30"]
+
+[[midasm_hook]]
+address = 0x82B86FD4
+name = "BodycountGunPitch"
+registers = ["f0", "f1"]
+
+[[midasm_hook]]
+address = 0x82B872A8
+name = "BodycountCrosshairOffset"
+registers = ["f0"]

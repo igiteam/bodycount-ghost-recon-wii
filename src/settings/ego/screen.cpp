@@ -9,9 +9,9 @@
 
 namespace bodycount::settings::ego
 {
-  void Screen::Open()
+  void Screen::Open(bool paused)
   {
-    pages_.Open();
+    pages_.Open(paused);
     page_ = Page::kClosed;
     cursors_.clear();
     texts_.clear();

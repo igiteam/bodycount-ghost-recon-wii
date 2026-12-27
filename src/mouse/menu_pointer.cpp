@@ -8,7 +8,6 @@
 #include <utility>
 
 #include <rex/cvar.h>
-#include <rex/ui/display_aspect.h>
 #include <rex/ui/virtual_key.h>
 #include <rex/ui/window.h>
 #include <rex/ui/window_listener.h>
@@ -33,8 +32,6 @@ namespace bodycount::mouse
     // Above mnk (0) and mouse look (0): mnk's fire / aim binds don't see clicks in menus.
     // Below the key capture of the bindings (1024).
     constexpr int kListenerPriority = 512;
-
-    constexpr double kPictureAspect = 16.0 / 9.0;
 
     struct QueuedEvent
     {
@@ -172,14 +169,9 @@ namespace bodycount::mouse
         const double height = window->GetActualPhysicalHeight();
         if (width <= 0 || height <= 0)
           return;
-        // The picture fills the window, or keeps its shape with bars (present_letterbox).
-        const auto frame = rex::ui::display_aspect::GetTitleFrameAspect();
-        const double shape = frame.valid() ? frame.value() : kPictureAspect;
-        const bool letterbox = rex::cvar::Query<bool>("present_letterbox");
-        const double image_height = letterbox ? std::min(height, width / shape) : height;
+        const auto [picture_width, image_height] = bodycount::aspect::PictureIn(width, height);
         // The menus take the middle of a wider picture.
-        const double image_width =
-            (letterbox ? image_height * shape : width) * bodycount::aspect::DesignShare();
+        const double image_width = picture_width * bodycount::aspect::DesignShare();
         const QueuedEvent sample{
             {action, float((event.x() - (width - image_width) / 2) / image_width),
              float((event.y() - (height - image_height) / 2) / image_height)},

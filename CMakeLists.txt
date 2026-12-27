@@ -36,6 +36,17 @@ set(BODYCOUNTRECOMP_SETTINGS_SOURCES
     src/settings/pages.cpp
     src/settings/persistence.cpp
     src/settings/session.cpp
+    src/settings/compare/compare.cpp
+    src/settings/compare/controls.cpp
+    src/settings/compare/fonts.cpp
+    src/settings/compare/frame_capture.cpp
+    src/settings/compare/gui_hook.cpp
+    src/settings/compare/layout.cpp
+    src/settings/compare/live_value.cpp
+    src/settings/compare/options.cpp
+    src/settings/compare/painter.cpp
+    src/settings/compare/preview.cpp
+    src/settings/compare/viewer.cpp
     src/settings/ego/elements.cpp
     src/settings/ego/hooks.cpp
     src/settings/ego/layout.cpp
@@ -53,6 +64,7 @@ set(BODYCOUNTRECOMP_SETTINGS_SOURCES
 set(BODYCOUNTRECOMP_SOURCES
     src/main.cpp
     src/game_cvars.cpp
+    src/aim/center_crosshair.cpp
     src/fov/fov_hook.cpp
     src/fov/fov_settings.cpp
     src/menu/exit_game.cpp
@@ -74,6 +86,8 @@ set(BODYCOUNTRECOMP_SOURCES
     src/render/gpu_wait_hook.cpp
     src/render/graphics_backend.cpp
     src/render/native_memory_hook.cpp
+    src/render/pickup_icons.cpp
+    src/render/shader_prepare_hooks.cpp
     src/timing/audio_commands.cpp
     src/timing/frame_rate.cpp
     src/timing/landing_step.cpp

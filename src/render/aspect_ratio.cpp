@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <string_view>
 
+#include <rex/cvar.h>
 #include <rex/hook.h>
 #include <rex/logging.h>
 #include <rex/ui/display_aspect.h>
@@ -171,6 +172,16 @@ namespace
 namespace bodycount::aspect
 {
   float DesignShare() { return g_design_share.load(std::memory_order_relaxed); }
+
+  Size PictureIn(double width, double height)
+  {
+    if (!rex::cvar::Query<bool>("present_letterbox"))
+      return {width, height};
+    const display::Ratio frame = display::GetTitleFrameAspect();
+    const double shape = frame.valid() ? frame.value() : kDesign.value();
+    const double picture_height = std::min(height, width / shape);
+    return {picture_height * shape, picture_height};
+  }
 } // namespace bodycount::aspect
 
 // Ends a frame in the main loop.

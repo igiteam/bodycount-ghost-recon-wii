@@ -93,6 +93,11 @@ namespace bodycount::settings
       rows.push_back({entry.row.label, entry.ValueLabel() + mark, session_.Help(entry), command,
                       Page::kClosed, index});
     }
+    if (page_ == Page::kGraphics)
+      rows.push_back(paused_ ? MenuRow{"Compare graphics", "",
+                                       "Shows the game with two values of a setting side by side.",
+                                       Command::kCompare}
+                             : MenuRow{"Compare graphics", "", "Available in the pause menu."});
     return rows;
   }
 

@@ -69,6 +69,8 @@ Main keys. "Value" is what the checked-in file sets; "Built-in default" is the c
 | `bodycount_target_fps` | `60` | `60` | Frame-rate cap, 30 (console) to 240. The game steps by 1/30 s a frame; above 30 the step follows the real frame time, so its speed stays the same. Sets `guest_vblank_rate`. [`src/timing/frame_rate.cpp`](../src/timing/frame_rate.cpp) |
 | `bodycount_skip_intro` | `true` | `true` | Skips the logo videos at start |
 | `bodycount_fov_scale` | `1.0` | `1.0` | The player camera's view size times this, `0.75`–`2.0`. Aiming keeps its zoom. F6 changes it in game. [`src/fov/fov_hook.cpp`](../src/fov/fov_hook.cpp) |
+| `bodycount_center_crosshair` | `true` | `true` | Crosshair, shots and gun sights in the middle of the screen. `false`: 7° below it, as in the original. Changes while the game runs. [`src/aim/center_crosshair.cpp`](../src/aim/center_crosshair.cpp) |
+| `bodycount_hide_pickup_icons` | `false` | `false` | Hides the icons of ammo and weapon caches in the world. Picking up works as before. Changes while the game runs. [`src/render/pickup_icons.cpp`](../src/render/pickup_icons.cpp) |
 | `bodycount_draw_distance` | `2.0` | `2.0` | How far away objects are drawn and keep their detailed models, times the original distance, `1.0`–`8.0`. Above `4` little is added. [`src/render/draw_distance.cpp`](../src/render/draw_distance.cpp) |
 | `bodycount_gpu_wait_mode` | `1` | `1` | Wait for the GPU: `0` busy spin (original), `1` yield, `2` sleep 200 µs, `3` 64 CPU pauses |
 | `user_language` | `1` | `1` | Game language: `1` English, `3` German, `4` French, `5` Spanish, `6` Italian; others fall back to English. [`src/platform/language_hook.cpp`](../src/platform/language_hook.cpp). Restart after changing it |

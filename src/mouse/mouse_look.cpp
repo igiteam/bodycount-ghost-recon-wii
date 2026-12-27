@@ -128,7 +128,8 @@ namespace bodycount::mouse
 
   void MouseLook::SetMnkMouseLocked()
   {
-    rex::input::mnk::SetMouseLookActive(phase_ == Phase::kIdle && menu_pointer_until_ == Clock::time_point{});
+    rex::input::mnk::SetMouseLookActive(phase_ == Phase::kIdle && !overlay_wants_mouse_ &&
+                                        menu_pointer_until_ == Clock::time_point{});
   }
 
   void MouseLook::OnMouseMove(rex::ui::MouseEvent &e)
@@ -195,6 +196,7 @@ namespace bodycount::mouse
     // Both the app's overlay pointers and ImGui belong to the UI thread.
     overlay_wants_mouse_ = overlay_open_() || imgui_->GetIO().WantCaptureMouse;
     cursor_visible_ = window_->GetCursorVisibility() != rex::ui::Window::CursorVisibility::kHidden;
+    SetMnkMouseLocked();
   }
 
   MouseLook::UiTask MouseLook::BeginEngageLocked()

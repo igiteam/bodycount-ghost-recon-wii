@@ -17,6 +17,8 @@
 #include "mouse/menu_pointer.h"
 #include "mouse/mouse_look.h"
 #include "render/graphics_backend.h"
+#include "settings/compare/compare.h"
+#include "settings/compare/fonts.h"
 #include "settings/input/capture.h"
 #include "timing/frame_rate.h"
 #include "utils.h"
@@ -60,11 +62,19 @@ public:
     }
   }
 
+  void OnConfigureFonts(ImFontAtlas *atlas) override
+  {
+    bodycount::settings::compare::AddFonts(atlas);
+  }
+
   void OnCreateDialogs(rex::ui::ImGuiDrawer *drawer) override
   {
     bodycount::fov::Init(drawer);
-    bodycount::mouse::MouseLook::Get().Attach(window(), drawer, [this]
-                                              { return HasInteractiveOverlay(); });
+    bodycount::settings::compare::Attach(drawer, immediate_drawer(), [this]
+                                         { return HasInteractiveOverlay(); });
+    bodycount::mouse::MouseLook::Get().Attach(
+        window(), drawer, [this]
+        { return HasInteractiveOverlay() || bodycount::settings::compare::Active(); });
     bodycount::mouse::AttachMenuPointer(window());
     bodycount::menu::SetExitWindow(window());
     bodycount::settings::input::Attach(window());
@@ -114,6 +124,7 @@ public:
 private:
   void DetachWindow()
   {
+    bodycount::settings::compare::Detach();
     bodycount::settings::input::Detach();
     bodycount::menu::SetExitWindow(nullptr);
     bodycount::mouse::DetachMenuPointer();

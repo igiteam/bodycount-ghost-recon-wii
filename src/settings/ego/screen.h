@@ -23,7 +23,7 @@ namespace bodycount::settings::ego
   class Screen
   {
   public:
-    void Open();
+    void Open(bool paused);
     // False when the game is to leave the screen.
     bool Back(const ScreenCall &call);
     void Select(const ScreenCall &call);

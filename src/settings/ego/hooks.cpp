@@ -84,7 +84,8 @@ REX_HOOK_RAW(sub_82D6A9C0)
   if (IsOurs(base, screen))
   {
     if (ctx.r4.u32 == kActivate)
-      g_screen.Open();
+      g_screen.Open(bodycount::menu::HasId(base, screen + bodycount::menu::kScreenId,
+                                           ego::kPauseScreen));
     else if (ctx.r4.u32 == kUpdate)
       g_screen.Draw({ctx, base, screen});
   }

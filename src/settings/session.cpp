@@ -92,6 +92,8 @@ namespace bodycount::settings
                                : "Restart the game to use this.";
     else if (status.empty() && entry.Restart())
       status = "Takes effect after a restart of the game.";
+    else if (status.empty() && entry.IsBinding() && entry.Changed())
+      status = "Takes effect after APPLY.";
     if (status.empty() || entry.row.help.empty())
       return status + entry.row.help;
     return status + " " + entry.row.help;
@@ -101,6 +103,12 @@ namespace bodycount::settings
   {
     status_.clear();
     return entries_[index].Move(direction);
+  }
+
+  void Session::Select(size_t index, size_t choice)
+  {
+    status_.clear();
+    entries_[index].selected = entries_[index].row.choices[choice].value;
   }
 
   void Session::SetBinding(size_t index, std::string_view key, bool append)
