@@ -9,7 +9,8 @@ required_files = ["assets/default.xex"]
 [common]
 # Ultrawide: src/render/aspect_ratio.cpp.
 # button_icons: the icons in settings/button_icons.toml.
-enable = ["display_aspect", "button_icons"]
+enable = ["native_temporal_upscaler", "native_scene_upscale", "native_fsr_sharpness", "native_frame_generation",
+          "display_aspect", "button_icons"]
 
 # The cover: ice white and teal, the muzzle flash's orange.
 [theme]
@@ -93,6 +94,19 @@ decimals = 2
 suffix = "×"
 default = 1.0
 help = "Camera view size times this; 1 is the original. Aiming keeps its zoom. F6 changes it in game."
+
+[[row]]
+page = "Game"
+key = "bodycount_weapon_fov_scale"
+kind = "slider"
+label = "Weapon field of view"
+min = 0.75
+max = 2.0
+step = 0.05
+decimals = 2
+suffix = "×"
+default = 1.0
+help = "The same for your hands and gun only, whatever the field of view is. Higher makes them smaller. F6 changes it in game."
 
 [[row]]
 page = "Game"

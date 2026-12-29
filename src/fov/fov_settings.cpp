@@ -9,6 +9,7 @@
 #include "fov.h"
 
 REXCVAR_DECLARE(double, bodycount_fov_scale);
+REXCVAR_DECLARE(double, bodycount_weapon_fov_scale);
 
 namespace
 {
@@ -20,7 +21,7 @@ namespace
   protected:
     void OnDraw(ImGuiIO & /*io*/) override
     {
-      ImGui::SetNextWindowSize(ImVec2(480, 200), ImGuiCond_FirstUseEver);
+      ImGui::SetNextWindowSize(ImVec2(480, 230), ImGuiCond_FirstUseEver);
       if (!ImGui::Begin("Field of view##bodycount", nullptr, ImGuiWindowFlags_NoCollapse))
       {
         ImGui::End();
@@ -33,14 +34,21 @@ namespace
       {
         REXCVAR_SET(bodycount_fov_scale, static_cast<double>(percent) / 100.0);
       }
+      float weapon_percent = static_cast<float>(REXCVAR_GET(bodycount_weapon_fov_scale) * 100.0);
+      if (ImGui::SliderFloat("Weapon field of view", &weapon_percent, float(bodycount::fov::kScaleMin * 100.0),
+                             float(bodycount::fov::kScaleMax * 100.0), "%.0f%%", ImGuiSliderFlags_AlwaysClamp))
+      {
+        REXCVAR_SET(bodycount_weapon_fov_scale, static_cast<double>(weapon_percent) / 100.0);
+      }
       if (ImGui::Button("Reset to original (100%)"))
       {
         REXCVAR_SET(bodycount_fov_scale, 1.0);
+        REXCVAR_SET(bodycount_weapon_fov_scale, 1.0);
       }
       const float game = bodycount::fov::LastGameFov();
       if (game > 1.f)
         ImGui::Text("Camera: %.1f -> %.1f degrees (horizontal)", game, bodycount::fov::LastAppliedFov());
-      ImGui::TextWrapped("Updates on the next gameplay camera frame. To keep this value, "
+      ImGui::TextWrapped("Updates on the next gameplay camera frame. To keep these values, "
                          "use Save to config in the F4 Settings overlay.");
       ImGui::End();
     }

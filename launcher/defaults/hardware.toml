@@ -116,6 +116,9 @@ bodycount_skip_intro = false
 # Field of view: the player camera's view size times this (1 = original). F6 changes it in game.
 bodycount_fov_scale = 1.0
 
+# The same for the player's hands and gun only, whatever the line above says (higher = smaller gun).
+bodycount_weapon_fov_scale = 1.0
+
 # Crosshair, shots and sights in the middle of the screen (false = below it, as in the original).
 bodycount_center_crosshair = true
 

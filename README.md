@@ -17,8 +17,9 @@ A static recompilation of [**Bodycount**](https://en.wikipedia.org/wiki/Bodycoun
 - **Xbox / PlayStation / Keyboard+Mouse hints**: the original key-press prompts have been replaced by an automatic detection mode.
 - **Frame rate**: runs the game at 30-240 FPS (as cap) at its original speed. What the game counted in frames (particles, weapon bob, crosshair spread) follows time instead.
 - **Draw distance**: draws objects and their detailed models up to 8 times further away.
+- **Temporal upscaling and frame generation**: AMD FSR, Intel XeSS and NVIDIA DLSS on the native Vulkan renderer (Windows). Native AA and Upscale modes preserve the HUD. FSR and DLSS frame generation can be enabled in the launcher.
 - **Ultrawide**: sides on 21:9 and 32:9 screens;
-- **Field of view slider**: press **F6** in game. Use Save to config in the F4 Settings overlay to keep the value.
+- **Field of view sliders**: press **F6** in game. The camera and your hands with the gun have their own: the gun keeps its original look at any field of view. Use Save to config in the F4 Settings overlay to keep the value.
 - **Centered crosshair**: the crosshair, shots and gun sights are in the middle of the screen, not below it.
 - **Hide pickup icons** (off by default): no icons of ammo and weapon caches in the world.
 - **Mouse look**: the mouse turns the view directly, with adjustable sensitivity and inversion.
@@ -74,7 +75,7 @@ Renderers (`gpu_plugin`): **native** (`rexgpu-native`, checked-in default) draws
 
 ### Compare graphics
 
-Pause a mission and open **Options > PC Settings > Graphics > Compare graphics**. Texture filtering and draw distance can be compared; a value changed in the menu just before is the one shown against the current value. The two pictures are taken a few frames apart, without the HUD and the menu.
+Pause a mission and open **Options > PC Settings > Graphics > Compare graphics**. Texture filtering, draw distance, temporal upscalers and upscaler modes can be compared; a value changed in the menu just before is the one shown against the current value. The two pictures are taken a few frames apart, without the HUD and the menu.
 
 | | Keyboard and mouse | Gamepad |
 |---|---|---|

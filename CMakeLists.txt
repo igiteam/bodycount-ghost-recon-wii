@@ -67,6 +67,9 @@ set(BODYCOUNTRECOMP_SOURCES
     src/aim/center_crosshair.cpp
     src/fov/fov_hook.cpp
     src/fov/fov_settings.cpp
+    src/fov/viewmodel.cpp
+    src/fov/weapon_effects.cpp
+    src/fov/weapon_fov.cpp
     src/menu/exit_game.cpp
     src/menu/gui.cpp
     src/menu/navigation.cpp
@@ -83,6 +86,9 @@ set(BODYCOUNTRECOMP_SOURCES
     src/platform/skip_intro.cpp
     src/render/aspect_ratio.cpp
     src/render/draw_distance.cpp
+    src/render/engine/engine.cpp
+    src/render/engine/render_hooks.cpp
+    src/render/engine/scene_probe.cpp
     src/render/gpu_wait_hook.cpp
     src/render/graphics_backend.cpp
     src/render/native_memory_hook.cpp

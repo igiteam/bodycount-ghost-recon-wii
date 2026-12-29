@@ -13,7 +13,14 @@ namespace bodycount::settings::compare
   {
     // Live settings that change the game's own picture. The sharpening and scaling of
     // present_effect comes after it and isn't in a captured frame.
-    constexpr std::string_view kKeys[] = {"anisotropic_override", "bodycount_draw_distance"};
+    constexpr std::string_view kKeys[] = {"anisotropic_override", "bodycount_draw_distance",
+                                          "native_temporal_upscaler", "native_scene_upscale"};
+
+    double ResolutionScale()
+    {
+      const auto native = rex::cvar::Query<double>("native_resolution_scale");
+      return native > 0 ? native : rex::cvar::Query<int32_t>("resolution_scale");
+    }
 
     // The far end of the list shows the most.
     size_t Opposite(const Option &option)
@@ -53,6 +60,9 @@ namespace bodycount::settings::compare
     for (const size_t index : session.Page("Graphics"))
     {
       const Entry &entry = session.At(index);
+      if (entry.row.key == "native_scene_upscale" &&
+          ResolutionScale() <= 1.0)
+        continue;
       if (std::ranges::find(kKeys, entry.row.key) == std::end(kKeys) || entry.Restart() ||
           !session.LockReason(entry).empty())
         continue;

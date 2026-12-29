@@ -1,8 +1,11 @@
 #include "preview.h"
 
+#include <fstream>
+
 #include <fmt/format.h>
 
 #include <rex/cvar.h>
+#include <rex/filesystem.h>
 #include <rex/logging.h>
 #include <rex/ui/shader_compile_activity.h>
 
@@ -14,6 +17,38 @@ namespace bodycount::settings::compare
   {
     // Frames begun before the change are still on their way to the screen.
     constexpr uint64_t kSettleFrames = 8;
+    // The full jitter sequence at the supported ratios, as in the other titles.
+    constexpr uint64_t kHistoryFrames = 72;
+
+    enum class UpscalerState
+    {
+      kStarting,
+      kRunning,
+      kFailed,
+    };
+    struct UpscalerStatus
+    {
+      UpscalerState state = UpscalerState::kStarting;
+      std::string message;
+    };
+
+    UpscalerStatus ReadUpscalerStatus(std::string_view provider)
+    {
+      std::ifstream file(rex::filesystem::GetExecutableFolder() / "logs" / "upscaler.log");
+      std::string line;
+      if (!std::getline(file, line) || file.eof())
+        return {};
+      const std::string_view name = provider == "dlss" ? "NVIDIA DLSS" :
+                                    provider == "xess" ? "Intel XeSS" : "AMD FSR";
+      if (!line.starts_with(name))
+        return {};
+      const auto status = std::string_view(line).substr(name.size());
+      if (status.starts_with(" on, not used"))
+        return {};
+      const bool failed = status.starts_with(" unavailable") || status.starts_with(" failed");
+      return {failed ? UpscalerState::kFailed : UpscalerState::kRunning,
+              line.substr(0, line.rfind(", "))};
+    }
     // Shader compilation is only reported once it has taken a while.
     constexpr auto kShadersKnown = rex::ui::ShaderCompileFilter::kShowAfter + 250ms;
     constexpr auto kCompileLimit = 60s;
@@ -65,16 +100,26 @@ namespace bodycount::settings::compare
   {
     const auto now = Clock::now();
     const uint64_t frame = frames_.load();
-    if (rex::ui::IsShaderCompileIndicatorShown())
+    const auto provider = rex::cvar::GetFlagByName("native_temporal_upscaler");
+    const bool history = !provider.empty() && provider != "off";
+    const auto upscaler = history ? ReadUpscalerStatus(provider) : UpscalerStatus{};
+    const bool starting = history && upscaler.state == UpscalerState::kStarting;
+    if (history && upscaler.state == UpscalerState::kFailed)
+    {
+      Fail(upscaler.message);
+      return false;
+    }
+    if (starting || rex::ui::IsShaderCompileIndicatorShown())
     {
       const auto elapsed = std::chrono::duration_cast<std::chrono::seconds>(now - started_);
-      message_ = fmt::format("Compiling shaders... {} s", elapsed.count());
+      message_ = fmt::format("{}... {} s", starting ? "Starting the upscaler" : "Compiling shaders", elapsed.count());
       first_frame_ = last_frame_ = frame;
       progressed_ = now;
       if (elapsed > kCompileLimit)
-        Fail("Shaders are still compiling. Try again later.");
+        Fail(starting ? "The upscaler did not start" : "Shaders are still compiling. Try again later.");
       return false;
     }
+    message_ = phase_ == Phase::kBefore ? "Rendering before..." : "Rendering after...";
     if (frame != last_frame_)
     {
       last_frame_ = frame;
@@ -85,7 +130,7 @@ namespace bodycount::settings::compare
       Fail("The game draws no new frames");
       return false;
     }
-    return frame - first_frame_ >= kSettleFrames &&
+    return frame - first_frame_ >= (history ? kHistoryFrames : kSettleFrames) &&
            (phase_ == Phase::kBefore || now - started_ >= kShadersKnown);
   }
 

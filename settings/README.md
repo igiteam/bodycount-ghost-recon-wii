@@ -32,6 +32,10 @@ Main keys. "Value" is what the checked-in file sets; "Built-in default" is the c
 | `resolution_scale` | `2` | `1` | Renders at a multiple of the original resolution |
 | `present_effect` | `"bilinear"` | `"bilinear"` | Output scaling: `bilinear`, `cas`, `fsr`, `nis` (Vulkan only). `present_fsr_*` apply to `fsr`, `present_cas_additional_sharpness` only to `cas`. `present_fsr_quality_mode` exists only in builds with `REXGLUE_ENABLE_FIDELITYFX=ON` (off here: the file's `"auto"` line is ignored with a warning) |
 | `native_resolution_scale` | `2.00` | `0` (= `resolution_scale`) | Native renderer only: render scale `1`–`4` in steps of `0.25` (1.5 = 1080p from the game's 720p), instead of `resolution_scale`. Read at start |
+| `native_temporal_upscaler` | `"off"` | `"off"` | Native Vulkan (Windows): FSR 3/4, XeSS, DLSS SR/DLAA. Can be switched while running |
+| `native_scene_upscale` | `false` | `false` | Native AA or Upscale. The 1024 × 720 world is reconstructed at the render scale, then the game composes to 1280 × 720 and draws its HUD |
+| `native_fsr_sharpness` | `0.5` | `0.5` | FSR sharpening, 0 to 1 |
+| `native_frame_generation` | `"off"` | `"off"` | FSR 3/4 or DLSS FG. The launcher offers the supported providers. Read at start |
 | `present_dither` | `true` | `false` | Dithers the final image; removes banding in skies and gradients |
 | `swap_post_effect` | `"none"` | `"none"` | Anti-aliasing on the game image: `none`, `fxaa`, `fxaa_extreme`, `smaa` |
 | `async_shader_compilation` | `true` | `true` | Compile shaders off the render thread |
@@ -70,6 +74,7 @@ Main keys. "Value" is what the checked-in file sets; "Built-in default" is the c
 | `bodycount_target_fps` | `60` | `60` | Frame-rate cap, 30 (console) to 240. The game steps by 1/30 s a frame; above 30 the step follows the real frame time, so its speed stays the same. Sets `guest_vblank_rate`. [`src/timing/frame_rate.cpp`](../src/timing/frame_rate.cpp) |
 | `bodycount_skip_intro` | `true` | `true` | Skips the logo videos at start |
 | `bodycount_fov_scale` | `1.0` | `1.0` | The player camera's view size times this, `0.75`–`2.0`. Aiming keeps its zoom. F6 changes it in game. [`src/fov/fov_hook.cpp`](../src/fov/fov_hook.cpp) |
+| `bodycount_weapon_fov_scale` | `1.0` | `1.0` | The same for the player's hands and gun only, `0.75`–`2.0`, whatever `bodycount_fov_scale` is. Higher makes them smaller. F6 changes it in game. [`src/fov/weapon_fov.cpp`](../src/fov/weapon_fov.cpp) |
 | `bodycount_center_crosshair` | `true` | `true` | Crosshair, shots and gun sights in the middle of the screen. `false`: 7° below it, as in the original. Changes while the game runs. [`src/aim/center_crosshair.cpp`](../src/aim/center_crosshair.cpp) |
 | `bodycount_hide_pickup_icons` | `false` | `false` | Hides the icons of ammo and weapon caches in the world. Picking up works as before. Changes while the game runs. [`src/render/pickup_icons.cpp`](../src/render/pickup_icons.cpp) |
 | `bodycount_draw_distance` | `2.0` | `2.0` | How far away objects are drawn and keep their detailed models, times the original distance, `1.0`–`8.0`. Above `4` little is added. [`src/render/draw_distance.cpp`](../src/render/draw_distance.cpp) |
@@ -96,7 +101,7 @@ Unknown keys (not defined by the SDK or the title in this build) are ignored wit
 | `bodycount_mouse_zoom_scaling` | `true` | Scale mouse look with the field of view while aiming |
 | `bodycount_mouse_zoom_sensitivity` | `1.0` | Extra factor while aiming (`0.01`–`10.0`) |
 | `bodycount_mouse_menu_pointer` | `true` | Mouse in menus: point and left-click selects, right-click goes back, middle-click is Start, the wheel moves up / down (Shift: left / right), side buttons are LB / RB. [`src/mouse/menu_hook.cpp`](../src/mouse/menu_hook.cpp) |
-| `bind_fov_settings` | `"F6"` | Toggle the field of view slider |
+| `bind_fov_settings` | `"F6"` | Toggle the field of view sliders |
 
 Keyboard bindings (`keybind_a`, `keybind_lstick_up`, ...) have sensible WASD-style defaults in the file. Rebind any of them the same way; besides keys they take `LMB`, `RMB`, `MMB`, the side buttons `MB4` / `MB5` and the wheel `WheelUp` / `WheelDown`. The file differs from the SDK's compiled defaults on four keys: X = `Q`, Y = `E` (SDK: `L`, `P`), left trigger = `RMB,I`, right trigger = `LMB,O` (SDK: `Q,I`, `E,O`).
 

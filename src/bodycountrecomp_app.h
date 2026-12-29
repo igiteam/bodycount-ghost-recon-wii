@@ -17,6 +17,7 @@
 #include "mouse/menu_pointer.h"
 #include "mouse/mouse_look.h"
 #include "render/graphics_backend.h"
+#include "render/engine/engine.h"
 #include "settings/compare/compare.h"
 #include "settings/compare/fonts.h"
 #include "settings/input/capture.h"
@@ -47,6 +48,7 @@ public:
 
   void OnPostSetup() override
   {
+    bodycount::engine::Initialize();
 #ifdef REXGLUE_ENABLE_PERF_COUNTERS
     // SDK exposes the perf_log_csv cvar but never wires it up; do it here so
     // --perf_log_csv=<path> actually produces per-frame CSV output.
@@ -88,6 +90,7 @@ public:
   // ReXApp hard-exits after terminating the title; OnShutdown is not reached on that path.
   void OnPreTerminateTitle() override
   {
+    bodycount::engine::Shutdown();
     DetachWindow();
 #ifdef REXGLUE_ENABLE_PERF_COUNTERS
     rex::perf::FlushCsv();
@@ -96,6 +99,7 @@ public:
 
   void OnShutdown() override
   {
+    bodycount::engine::Shutdown();
     DetachWindow();
     bodycount::fov::Shutdown();
 #ifdef REXGLUE_ENABLE_PERF_COUNTERS
