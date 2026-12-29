@@ -14,6 +14,7 @@ A static recompilation of [**Bodycount**](https://en.wikipedia.org/wiki/Bodycoun
 
 ## Mods
 
+- **Xbox / PlayStation / Keyboard+Mouse hints**: the original key-press prompts have been replaced by an automatic detection mode.
 - **Frame rate**: runs the game at 30-240 FPS (as cap) at its original speed. What the game counted in frames (particles, weapon bob, crosshair spread) follows time instead.
 - **Draw distance**: draws objects and their detailed models up to 8 times further away.
 - **Ultrawide**: sides on 21:9 and 32:9 screens;

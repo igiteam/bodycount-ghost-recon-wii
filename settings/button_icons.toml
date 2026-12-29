@@ -1,0 +1,23 @@
+# Where Bodycount keeps its button icons, for the SDK's button_icons setting
+# (docs/texture-replacement.md of the SDK, "Button icons"). key: the hash of the game's texture;
+# rect: x, y, width, height of an icon in it. No pictures here: the SDK draws them.
+
+sheet = [
+  # The HUD.
+  { key = "b0eab0a896f206bd", size = [512, 256], format = 6, cells = [
+    { button = "lstick_press", rect = [320, 1, 63, 63] },
+    { button = "lstick_press", rect = [384, 1, 63, 63] },
+    { button = "rstick_press", rect = [448, 1, 63, 62] },
+    { button = "rstick_press", rect = [319, 66, 63, 62] },
+    { button = "left_trigger", rect = [395, 65, 46, 46] },
+    { button = "right_trigger", rect = [457, 65, 46, 46] },
+    { button = "back", rect = [390, 112, 55, 47] },
+    { button = "start", rect = [452, 113, 55, 46] },
+    { button = "left_shoulder", rect = [363, 160, 55, 47] },
+    { button = "right_shoulder", rect = [446, 161, 55, 46] },
+    { button = "a", rect = [321, 209, 46, 46] },
+    { button = "b", rect = [369, 209, 46, 46] },
+    { button = "x", rect = [417, 209, 46, 46] },
+    { button = "y", rect = [465, 209, 46, 46] },
+  ] },
+]
