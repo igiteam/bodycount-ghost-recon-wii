@@ -1,3 +1,36 @@
+# bodycount-ghost-recon-wii
+## Bodycount - Ghost Recon Wii Remake
+Tom Clancy's Ghost Recon (2010, Wii) remade in the Bodycount (2011, EGO Engine) framework for full first-person co-op gameplay with destructible cover and lean mechanics.
+
+## Github Treeview
+[https://treegit.macosxjs.com/?url=igiteam/bodycount-ghost-recon-wii](https://treegit.macosxjs.com/?url=igiteam/bodycount-ghost-recon-wii)
+
+## Github Tree Api Direct JSON
+[https://api.github.com/repos/igiteam/bodycount-ghost-recon-wii/git/trees/main?recursive=1](https://api.github.com/repos/igiteam/bodycount-ghost-recon-wii/git/trees/main?recursive=1)
+
+## Base of the gameplay
+[![BODYCOUNT](https://img.youtube.com/vi/poj8tFe4W8I/maxresdefault.jpg)](https://ytembedxyz.netlify.app/?cG9qOHRGZTRXOEk)
+
+[![Tom Clancy's Ghost Recon Wii](https://img.youtube.com/vi/LL8VDyf7RaQ/maxresdefault.jpg)](https://ytembedxyz.netlify.app/?TEw4VkR5ZjdSYVE)
+
+## WS11WineCX20.0.4 (MacOSX Big Sur 32bit)
+[WS11WineCX20.0.4.tar.7z](https://github.com/vitor251093/porting-kit-engines/releases/download/wineskin/WS11WineCX20.0.4.tar.7z)
+
+[![wine windows games on macosx](https://raw.githubusercontent.com/igiteam/igi1-macbook-3d-workstation/refs/heads/main/wine-engine-config.png)](https://github.com/igiteam/wine_engines)
+
+---
+
+
+## Reference Links
+[https://vimm.net/vault/79216](https://vimm.net/vault/79216)
+
+[https://vimm.net/vault/64508](https://vimm.net/vault/64508)
+
+[![Bodycount](https://raw.githubusercontent.com/igiteam/bodycount-ghost-recon-wii/refs/heads/main/bodycount-xbox360.png)](https://vimm.net/vault/79216)
+
+[![Ghost Recon Wii](https://raw.githubusercontent.com/igiteam/bodycount-ghost-recon-wii/refs/heads/main/ghost-recon-wii.png)](https://vimm.net/vault/64508)
+
+
 # BodycountRecomp
 
 <div align="center">
@@ -90,6 +123,44 @@ Pause a mission and open **Options > PC Settings > Graphics > Compare graphics**
 ## Credits
 
 [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk) · [xenia](https://github.com/xenia-project/xenia) / [xenia-canary](https://github.com/xenia-canary/xenia-canary) · [extract-xiso](https://github.com/XboxDev/extract-xiso) · [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB) · [Chakra Petch](https://fonts.google.com/specimen/Chakra+Petch) (the launcher's font, SIL OFL 1.1)
+
+
+
+## Dev Environment
+
+**Official White Wii Remote With Nunchuk — Tested And Working — £14.99**
+[https://www.ebay.co.uk/itm/800847189353](https://www.ebay.co.uk/itm/800847189353)
+
+**Infrared Sensor Bar USB for Wii Emulator Remote Motion Detection Setup — £6.69**
+[https://www.ebay.co.uk/itm/227423830875](https://www.ebay.co.uk/itm/227423830875)
+
+**Apple MacBook Pro Retina 15in (2014) i7 2.8GHz 16GB 1TB SSD GT 750M — £120.30**
+[https://www.ebay.co.uk/itm/800844561513](https://www.ebay.co.uk/itm/800844561513)
+
+**WS11WineCX20.0.4 (Wine engine)**
+[https://igiteam.github.io/wine_engines/](https://igiteam.github.io/wine_engines/)
+
+**Official Genuine Sony PS3 PlayStation 3 DualShock 3 Wireless Controller Black — £19.99**
+[https://www.ebay.co.uk/itm/840031043465](https://www.ebay.co.uk/itm/840031043465)
+
+**Amazon Basics 4K HDMI Cable 3m — 18Gbps High Speed with Ethernet, 4K@60Hz, 2160p — £8.44**
+[https://www.ebay.co.uk/itm/327352257557](https://www.ebay.co.uk/itm/327352257557)
+
+**wiimote_nunchuk_macosx**
+[https://github.com/igiteam/wiimote-nunchuk](https://github.com/igiteam/wiimote-nunchuk)
+
+**xbox360_input_gui_py**
+[https://github.com/igiteam/xbox360_input_gui_py](https://github.com/igiteam/xbox360_input_gui_py)
+
+**logitec_mx_mouse_3_macos**
+[https://github.com/igiteam/logitec_mx_mouse_3_macos](https://github.com/igiteam/logitec_mx_mouse_3_macos)
+
+**igi1-macbook-3d-workstation**
+[https://github.com/igiteam/igi1-macbook-3d-workstation](https://github.com/igiteam/igi1-macbook-3d-workstation)
+
+---
+
+
 
 ## License
 
