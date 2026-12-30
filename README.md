@@ -30,12 +30,9 @@ Tom Clancy's Ghost Recon (2010, Wii) remade in the Bodycount (2011, EGO Engine) 
 
 [![Ghost Recon Wii](https://raw.githubusercontent.com/igiteam/bodycount-ghost-recon-wii/refs/heads/main/ghost-recon-wii.png)](https://vimm.net/vault/64508)
 
+---
 
-# BodycountRecomp
-
-<div align="center">
-  <img src="assets/icon.png" alt="BodycountRecomp" width="480">
-</div>
+[![BodycountRecomp](https://raw.githubusercontent.com/igiteam/bodycount-ghost-recon-wii/refs/heads/main/assets/icon.png)](https://raw.githubusercontent.com/igiteam/bodycount-ghost-recon-wii/refs/heads/main/assets/icon.png)
 
 A static recompilation of [**Bodycount**](https://en.wikipedia.org/wiki/Bodycount_(video_game)) (Codemasters Guildford, 2011, Xbox 360) to native x86-64 for Windows and Linux, built on the [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk).
 
