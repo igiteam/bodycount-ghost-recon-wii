@@ -9,11 +9,11 @@ Tom Clancy's Ghost Recon (2010, Wii) remade in the Bodycount (2011, EGO Engine) 
 [https://api.github.com/repos/igiteam/bodycount-ghost-recon-wii/git/trees/main?recursive=1](https://api.github.com/repos/igiteam/bodycount-ghost-recon-wii/git/trees/main?recursive=1)
 
 ## Base of the gameplay
-[![Tom Clancy's Ghost Recon Wii](https://img.youtube.com/vi/LL8VDyf7RaQ/maxresdefault.jpg)](https://ytembedxyz.netlify.app/?TEw4VkR5ZjdSYVE)
+[![Tom Clancy's Ghost Recon Wii](https://img.youtube.com/vi/LL8VDyf7RaQ/hqdefault.jpg)](https://ytembedxyz.netlify.app/?TEw4VkR5ZjdSYVE)
 
-[![TIVLIZ ASYLUM - BLACK 2006](https://img.youtube.com/vi/aCKQpCPohzc/maxresdefault.jpg)](https://y2embed.macosxjs.com/?YUNLUXBDUG9oemM)
+[![TIVLIZ ASYLUM - BLACK 2006](https://img.youtube.com/vi/aCKQpCPohzc/hqdefault.jpg)](https://ytembedxyz.netlify.app/?YUNLUXBDUG9oemM)
 
-[![BODYCOUNT](https://img.youtube.com/vi/poj8tFe4W8I/maxresdefault.jpg)](https://ytembedxyz.netlify.app/?cG9qOHRGZTRXOEk)
+[![BODYCOUNT](https://img.youtube.com/vi/poj8tFe4W8I/hqdefault.jpg)](https://ytembedxyz.netlify.app/?cG9qOHRGZTRXOEk)
 
 
 ## WS11WineCX20.0.4 (MacOSX Big Sur 32bit)
